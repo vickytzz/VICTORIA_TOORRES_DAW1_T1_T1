@@ -58,7 +58,7 @@ namespace GestionTareasUE
                 {
                     if (opcion == 1) CrearTarea();
                     if (opcion == 2) BuscarPorTipo();
-                   
+                    if (opcion == 3) EliminarTarea();
                     if (opcion == 4) Exportar();
                     if (opcion == 5) Importar();
                 }
@@ -124,6 +124,16 @@ namespace GestionTareasUE
             else
             {
                 Console.WriteLine("--> El fichero tareas.txt no existe aún.");
+            }
+        }
+        static void EliminarTarea()
+        {
+            Console.Write("Introduce el ID de la tarea a eliminar: ");
+            if (int.TryParse(Console.ReadLine(), out int idBorrar))
+            {
+                int eliminados = listaTareas.RemoveAll(t => t.Id == idBorrar);
+                if (eliminados > 0) Console.WriteLine("--> Tarea eliminada.");
+                else Console.WriteLine("--> No se encontró ninguna tarea con ese ID.");
             }
         }
     }
