@@ -58,6 +58,9 @@ namespace GestionTareasUE
                 {
                     if (opcion == 1) CrearTarea();
                     if (opcion == 2) BuscarPorTipo();
+                   
+                    if (opcion == 4) Exportar();
+                    if (opcion == 5) Importar();
                 }
             }
         }
@@ -84,6 +87,43 @@ namespace GestionTareasUE
             foreach (var t in listaTareas.Where(x => x.Tipo == buscado))
             {
                 Console.WriteLine($"ID: {t.Id} | {t.Nombre} | Prioridad: {t.Prioritaria}");
+            }
+        }
+        static void Exportar()
+        {
+            using (StreamWriter sw = new StreamWriter("tareas.txt"))
+            {
+                foreach (var t in listaTareas)
+                {
+                    // Formato: id;nombre;descripcion;tipo;prioridad
+                    sw.WriteLine($"{t.Id};{t.Nombre};{t.Descripcion};{t.Tipo};{t.Prioritaria}");
+                }
+            }
+            Console.WriteLine("--> Tareas exportadas a tareas.txt correctamente.");
+        }
+
+        static void Importar()
+        {
+            if (File.Exists("tareas.txt"))
+            {
+                listaTareas.Clear(); // Borro la lista actual para no duplicar
+                string[] lineas = File.ReadAllLines("tareas.txt");
+                foreach (string linea in lineas)
+                {
+                    string[] datos = linea.Split(';');
+                    listaTareas.Add(new Tarea(
+                        int.Parse(datos[0]), 
+                        datos[1], 
+                        datos[2], 
+                        (TipoTarea)Enum.Parse(typeof(TipoTarea), datos[3]), 
+                        bool.Parse(datos[4])
+                    ));
+                }
+                Console.WriteLine("--> Tareas importadas desde el fichero.");
+            }
+            else
+            {
+                Console.WriteLine("--> El fichero tareas.txt no existe aún.");
             }
         }
     }
